@@ -1,0 +1,160 @@
+{
+  "project": "Project 4 - Graph RAG vs Naive RAG",
+  "corpus_documents": 7,
+  "graph_nodes": 12,
+  "graph_edges": 9,
+  "triples": [
+    [
+      "Python",
+      "used_for",
+      "Machine Learning"
+    ],
+    [
+      "Machine Learning",
+      "part_of",
+      "Artificial Intelligence"
+    ],
+    [
+      "TensorFlow",
+      "framework_for",
+      "Machine Learning"
+    ],
+    [
+      "LoRA",
+      "type_of",
+      "Parameter-Efficient Fine-Tuning"
+    ],
+    [
+      "QLoRA",
+      "combines",
+      "Quantization"
+    ],
+    [
+      "QLoRA",
+      "uses",
+      "LoRA"
+    ],
+    [
+      "RAG",
+      "retrieves",
+      "External Documents"
+    ],
+    [
+      "Vector Database",
+      "stores",
+      "Embeddings"
+    ],
+    [
+      "RAG",
+      "uses",
+      "Vector Database"
+    ]
+  ],
+  "evaluation": [
+    {
+      "question": "How are Python and machine learning related?",
+      "naive_ids": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "naive_hit_at_3": true,
+      "naive_latency_ms": 20.489,
+      "graph_matched_entities": [
+        "Python",
+        "Machine Learning"
+      ],
+      "graph_triples": [
+        {
+          "subject": "Python",
+          "relation": "used_for",
+          "object": "Machine Learning"
+        },
+        {
+          "subject": "Machine Learning",
+          "relation": "part_of",
+          "object": "Artificial Intelligence"
+        },
+        {
+          "subject": "TensorFlow",
+          "relation": "framework_for",
+          "object": "Machine Learning"
+        }
+      ],
+      "graph_expected_term_coverage": 0.0,
+      "graph_latency_ms": 0.078
+    },
+    {
+      "question": "How does QLoRA use LoRA?",
+      "naive_ids": [
+        "d5",
+        "d4",
+        "d6"
+      ],
+      "naive_hit_at_3": true,
+      "naive_latency_ms": 17.576,
+      "graph_matched_entities": [
+        "LoRA",
+        "QLoRA"
+      ],
+      "graph_triples": [
+        {
+          "subject": "LoRA",
+          "relation": "type_of",
+          "object": "Parameter-Efficient Fine-Tuning"
+        },
+        {
+          "subject": "QLoRA",
+          "relation": "combines",
+          "object": "Quantization"
+        },
+        {
+          "subject": "QLoRA",
+          "relation": "uses",
+          "object": "LoRA"
+        }
+      ],
+      "graph_expected_term_coverage": 0.0,
+      "graph_latency_ms": 0.06
+    },
+    {
+      "question": "What does RAG use with a vector database?",
+      "naive_ids": [
+        "d6",
+        "d7",
+        "d4"
+      ],
+      "naive_hit_at_3": true,
+      "naive_latency_ms": 16.159,
+      "graph_matched_entities": [
+        "RAG",
+        "Vector Database"
+      ],
+      "graph_triples": [
+        {
+          "subject": "RAG",
+          "relation": "retrieves",
+          "object": "External Documents"
+        },
+        {
+          "subject": "RAG",
+          "relation": "uses",
+          "object": "Vector Database"
+        },
+        {
+          "subject": "Vector Database",
+          "relation": "stores",
+          "object": "Embeddings"
+        }
+      ],
+      "graph_expected_term_coverage": 0.0,
+      "graph_latency_ms": 0.057
+    }
+  ],
+  "limitations": [
+    "Small curated demonstration corpus",
+    "Graph triples are manually authored, not automatically extracted",
+    "Simple entity matching; no robust entity linking",
+    "Graph prototype is not full Microsoft GraphRAG"
+  ]
+}
